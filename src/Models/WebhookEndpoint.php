@@ -25,7 +25,17 @@ class WebhookEndpoint extends Model
 {
     protected $table = 'webhook_endpoints';
 
-    protected $guarded = [];
+    /** @var list<string> */
+    protected $fillable = [
+        'name',
+        'url',
+        'secret',
+        'events',
+        'active',
+        'description',
+        'consecutive_failures',
+        'disabled_at',
+    ];
 
     /** @var array<string, string> */
     protected $casts = [

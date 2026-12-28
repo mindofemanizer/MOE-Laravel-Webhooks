@@ -30,7 +30,19 @@ class WebhookDelivery extends Model
 
     protected $table = 'webhook_deliveries';
 
-    protected $guarded = [];
+    /** @var list<string> */
+    protected $fillable = [
+        'webhook_endpoint_id',
+        'uuid',
+        'event',
+        'payload',
+        'status',
+        'attempts',
+        'response_status',
+        'response_body',
+        'error',
+        'delivered_at',
+    ];
 
     /** @var array<string, string> */
     protected $casts = [
