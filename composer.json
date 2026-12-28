@@ -1,0 +1,73 @@
+{
+    "name": "moe/laravel-webhooks",
+    "description": "Outgoing webhooks for Laravel: subscriber endpoints, HMAC-signed payloads, queued delivery with retries/backoff, delivery logs and a signature-verification middleware for receivers. Built for event-driven MOE backends.",
+    "keywords": [
+        "laravel",
+        "webhooks",
+        "webhook",
+        "hmac",
+        "events",
+        "queue",
+        "http",
+        "moe"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "MindOfEmanizer",
+            "homepage": "https://github.com/mindofemanizer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/mindofemanizer/MOE-Laravel-Webhooks/issues",
+        "source": "https://github.com/mindofemanizer/MOE-Laravel-Webhooks"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/bus": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/database": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/queue": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "pestphp/pest": "^3.0",
+        "larastan/larastan": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Moe\\Webhooks\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Moe\\Webhooks\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Moe\\Webhooks\\WebhooksServiceProvider"
+            ],
+            "aliases": {
+                "Webhook": "Moe\\Webhooks\\Facades\\Webhook"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test-coverage": "pest --coverage",
+        "analyse": "phpstan analyse"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
